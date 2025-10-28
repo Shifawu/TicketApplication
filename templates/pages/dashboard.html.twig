@@ -1,0 +1,57 @@
+{% extends "layouts/base.html.twig" %}
+
+{% block title %}Dashboard - TicketFlow{% endblock %}
+
+{% block content %}
+{% include "components/navbar.html.twig" with {'user_name': user_name} %}
+
+<main class="dashboard-page">
+    <div class="container">
+        <div class="page-header">
+            <h1 class="page-title">Dashboard</h1>
+            <p class="page-subtitle">Welcome back, {{ user_name }}! Here's an overview of your tickets.</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-box stat-total">
+                <div class="stat-icon">📊</div>
+                <div class="stat-content">
+                    <h3 class="stat-number">{{ stats.total }}</h3>
+                    <p class="stat-label">Total Tickets</p>
+                </div>
+            </div>
+
+            <div class="stat-box stat-open">
+                <div class="stat-icon">🟢</div>
+                <div class="stat-content">
+                    <h3 class="stat-number">{{ stats.open }}</h3>
+                    <p class="stat-label">Open Tickets</p>
+                </div>
+            </div>
+
+            <div class="stat-box stat-progress">
+                <div class="stat-icon">🟡</div>
+                <div class="stat-content">
+                    <h3 class="stat-number">{{ stats.in_progress }}</h3>
+                    <p class="stat-label">In Progress</p>
+                </div>
+            </div>
+
+            <div class="stat-box stat-closed">
+                <div class="stat-icon">⚪</div>
+                <div class="stat-content">
+                    <h3 class="stat-number">{{ stats.closed }}</h3>
+                    <p class="stat-label">Closed Tickets</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-actions">
+            <a href="/tickets" class="btn btn-primary btn-lg">View All Tickets</a>
+            <a href="/tickets/create" class="btn btn-outline btn-lg">Create New Ticket</a>
+        </div>
+    </div>
+</main>
+
+{% include "components/footer.html.twig" %}
+{% endblock %}

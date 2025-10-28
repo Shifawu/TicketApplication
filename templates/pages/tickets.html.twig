@@ -1,0 +1,91 @@
+{% extends "layouts/base.html.twig" %}
+
+{% block title %}Tickets - TicketFlow{% endblock %}
+
+{% block content %}
+{% include "components/navbar.html.twig" with {'user_name': session.user_name} %}
+
+<main class="tickets-page">
+    <div class="container">
+        <div class="page-header">
+            <div>
+                <h1 class="page-title">My Tickets</h1>
+                <p class="page-subtitle">Manage all your tickets in one place</p>
+            </div>
+            <a href="/tickets/create" class="btn btn-primary">+ Create Ticket</a>
+        </div>
+
+        {% if success %}
+            <div class="toast toast-success" id="successToast">
+                {% if success == 'created' %}
+                    Ticket created successfully!
+                {% elseif success == 'updated' %}
+                    Ticket updated successfully!
+                {% elseif success == 'deleted' %}
+                    Ticket deleted successfully!
+                {% endif %}
+            </div>
+        {% endif %}
+
+        {% if tickets|length == 0 %}
+            <div class="empty-state">
+                <div class="empty-icon">📭</div>
+                <h2 class="empty-title">No tickets yet</h2>
+                <p class="empty-text">Create your first ticket to get started!</p>
+                <a href="/tickets/create" class="btn btn-primary">Create Your First Ticket</a>
+            </div>
+        {% else %}
+            <div class="tickets-grid">
+                {% for ticket in tickets %}
+                    <div class="ticket-card">
+                        <div class="ticket-header">
+                            <h3 class="ticket-title">{{ ticket.title }}</h3>
+                            <span class="status-badge status-{{ ticket.status }}">
+                                {{ ticket.status|replace({'_': ' '})|title }}
+                            </span>
+                        </div>
+                        
+                        {% if ticket.description %}
+                            <p class="ticket-description">{{ ticket.description }}</p>
+                        {% endif %}
+                        
+                        <div class="ticket-meta">
+                            <span class="ticket-priority priority-{{ ticket.priority }}">
+                                Priority: {{ ticket.priority|title }}
+                            </span>
+                            <span class="ticket-date">{{ ticket.created_at|date('M d, Y') }}</span>
+                        </div>
+                        
+                        <div class="ticket-actions">
+                            <a href="/tickets/{{ ticket.id }}/edit" class="btn btn-sm btn-outline">Edit</a>
+                            <button 
+                                onclick="deleteTicket({{ ticket.id }})" 
+                                class="btn btn-sm btn-danger"
+                            >
+                                Delete
+                            </button>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+</main>
+
+{% include "components/footer.html.twig" %}
+
+<script>
+function deleteTicket(id) {
+    if (confirm('Are you sure you want to delete this ticket? This action cannot be undone.')) {
+        window.location.href = '/tickets/' + id + '/delete';
+    }
+}
+
+setTimeout(function() {
+    const toast = document.getElementById('successToast');
+    if (toast) {
+        toast.style.display = 'none';
+    }
+}, 5000);
+</script>
+{% endblock %}

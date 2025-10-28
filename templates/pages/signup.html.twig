@@ -1,0 +1,86 @@
+{% extends "layouts/base.html.twig" %}
+
+{% block title %}Sign Up - TicketFlow{% endblock %}
+
+{% block content %}
+{% include "components/navbar.html.twig" %}
+
+<main class="auth-page">
+    <div class="container">
+        <div class="auth-container">
+            <div class="auth-box">
+                <h1 class="auth-title">Create Account</h1>
+                <p class="auth-subtitle">Get started with TicketFlow today</p>
+
+                <form method="POST" action="/auth/signup" class="auth-form" id="signupForm">
+                    <div class="form-group">
+                        <label for="name" class="form-label">Full Name</label>
+                        <input 
+                            type="text" 
+                            id="name" 
+                            name="name" 
+                            class="form-input {% if errors.name is defined %}input-error{% endif %}"
+                            value="{{ name|default('') }}"
+                            required
+                        >
+                        {% if errors.name is defined %}
+                            <span class="error-message">{{ errors.name }}</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            class="form-input {% if errors.email is defined %}input-error{% endif %}"
+                            value="{{ email|default('') }}"
+                            required
+                        >
+                        {% if errors.email is defined %}
+                            <span class="error-message">{{ errors.email }}</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password" class="form-label">Password</label>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            class="form-input {% if errors.password is defined %}input-error{% endif %}"
+                            required
+                        >
+                        {% if errors.password is defined %}
+                            <span class="error-message">{{ errors.password }}</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirm_password" class="form-label">Confirm Password</label>
+                        <input 
+                            type="password" 
+                            id="confirm_password" 
+                            name="confirm_password" 
+                            class="form-input {% if errors.confirm_password is defined %}input-error{% endif %}"
+                            required
+                        >
+                        {% if errors.confirm_password is defined %}
+                            <span class="error-message">{{ errors.confirm_password }}</span>
+                        {% endif %}
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">Sign Up</button>
+                </form>
+
+                <p class="auth-link">
+                    Already have an account? <a href="/auth/login">Login here</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</main>
+
+{% include "components/footer.html.twig" %}
+{% endblock %}

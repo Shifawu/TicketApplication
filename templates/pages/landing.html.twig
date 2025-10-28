@@ -1,0 +1,63 @@
+{% extends "layouts/base.html.twig" %}
+
+{% block title %}TicketFlow - Streamline Your Ticket Management{% endblock %}
+
+{% block content %}
+{% include "components/navbar.html.twig" %}
+
+<main>
+    <section class="hero">
+        <div class="decorative-circle circle-1"></div>
+        <div class="decorative-circle circle-2"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Manage Tickets with Ease</h1>
+                <p class="hero-subtitle">Streamline your workflow and track issues effortlessly with TicketFlow - the modern ticket management solution</p>
+                <div class="hero-buttons">
+                    <a href="/auth/signup" class="btn btn-primary btn-lg">Get Started</a>
+                    <a href="/auth/login" class="btn btn-outline btn-lg">Login</a>
+                </div>
+            </div>
+        </div>
+        <svg class="wave" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
+            <path fill="#ffffff" fill-opacity="1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,101.3C1248,85,1344,75,1392,69.3L1440,64L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+        </svg>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Why Choose TicketFlow?</h2>
+            <div class="feature-grid">
+                <div class="feature-box">
+                    <div class="feature-icon">📋</div>
+                    <h3 class="feature-title">Easy Ticket Creation</h3>
+                    <p class="feature-text">Create and organize tickets in seconds with our intuitive interface</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">Real-time Dashboard</h3>
+                    <p class="feature-text">Track all your tickets with live statistics and insights</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">🔒</div>
+                    <h3 class="feature-title">Secure & Private</h3>
+                    <p class="feature-text">Your data is protected with industry-standard security</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="decorative-circle circle-3"></div>
+        <div class="container">
+            <div class="cta-box">
+                <h2 class="cta-title">Ready to Get Started?</h2>
+                <p class="cta-text">Join thousands of users managing their tickets efficiently</p>
+                <a href="/auth/signup" class="btn btn-primary btn-lg">Sign Up Now</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+{% include "components/footer.html.twig" %}
+{% endblock %}

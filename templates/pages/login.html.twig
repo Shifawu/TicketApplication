@@ -1,0 +1,71 @@
+{% extends "layouts/base.html.twig" %}
+
+{% block title %}Login - TicketFlow{% endblock %}
+
+{% block content %}
+{% include "components/navbar.html.twig" %}
+
+<main class="auth-page">
+    <div class="container">
+        <div class="auth-container">
+            <div class="auth-box">
+                <h1 class="auth-title">Welcome Back</h1>
+                <p class="auth-subtitle">Login to access your dashboard</p>
+
+                {% if error %}
+                    <div class="toast toast-error">{{ error }}</div>
+                {% endif %}
+
+                {% if errors.general is defined %}
+                    <div class="toast toast-error">{{ errors.general }}</div>
+                {% endif %}
+
+                <form method="POST" action="/auth/login" class="auth-form" id="loginForm">
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            class="form-input {% if errors.email is defined %}input-error{% endif %}"
+                            value="{{ email|default('') }}"
+                            required
+                        >
+                        {% if errors.email is defined %}
+                            <span class="error-message">{{ errors.email }}</span>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password" class="form-label">Password</label>
+                        <input 
+                            type="password" 
+                            id="password" 
+                            name="password" 
+                            class="form-input {% if errors.password is defined %}input-error{% endif %}"
+                            required
+                        >
+                        {% if errors.password is defined %}
+                            <span class="error-message">{{ errors.password }}</span>
+                        {% endif %}
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">Login</button>
+                </form>
+
+                <p class="auth-link">
+                    Don't have an account? <a href="/auth/signup">Sign up here</a>
+                </p>
+
+                <div class="demo-credentials">
+                    <p><strong>Demo Credentials:</strong></p>
+                    <p>Email: demo@ticketapp.com</p>
+                    <p>Password: demo123</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+{% include "components/footer.html.twig" %}
+{% endblock %}
